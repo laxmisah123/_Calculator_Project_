@@ -26,14 +26,14 @@ async function checkGeminiStatus() {
     try {
         if (window.location.protocol === 'file:') {
             aiStatus.dataset.state = 'error';
-            aiStatus.textContent = 'Open a terminal in this project, run npm start, then open http://127.0.0.1:3000. Do not open calculator.html directly.';
+            aiStatus.textContent = 'Open a terminal in this project, run python3 server.py, then open http://127.0.0.1:3000. Do not open calculator.html directly.';
             return;
         }
 
         const response = await fetch('/api/status');
         if (!response.ok || !response.headers.get('content-type')?.includes('application/json')) {
             aiStatus.dataset.state = 'error';
-            aiStatus.textContent = 'This preview server does not provide the Gemini API. Run npm start and open http://127.0.0.1:3000.';
+            aiStatus.textContent = 'This preview server does not provide the Gemini API. Run python3 server.py and open http://127.0.0.1:3000.';
             return;
         }
 
@@ -44,7 +44,7 @@ async function checkGeminiStatus() {
             : 'Gemini is not configured. Add your API key to the local .env file and restart the server.';
     } catch {
         aiStatus.dataset.state = 'error';
-        aiStatus.textContent = 'Cannot reach the Gemini backend. In this project folder, run npm start, then open http://127.0.0.1:3000.';
+        aiStatus.textContent = 'Cannot reach the Gemini backend. In this project folder, run python3 server.py, then open http://127.0.0.1:3000.';
     } finally {
         retryApiButton.disabled = false;
     }
@@ -158,7 +158,7 @@ async function askGemini(question, imageFile = null) {
             body: JSON.stringify({ question, image }),
         });
         if (!response.headers.get('content-type')?.includes('application/json')) {
-            throw new Error('This page is not connected to the Gemini backend. Run npm start and open http://127.0.0.1:3000.');
+            throw new Error('This page is not connected to the Gemini backend. Run python3 server.py and open http://127.0.0.1:3000.');
         }
         const data = await response.json();
 
@@ -169,7 +169,7 @@ async function askGemini(question, imageFile = null) {
         aiResponse.textContent = data.answer;
     } catch (error) {
         aiResponse.textContent = error instanceof TypeError
-            ? 'Could not reach the calculator server. Start it with npm start and try again.'
+            ? 'Could not reach the calculator server. Start it with python3 server.py and try again.'
             : error.message || 'Unable to reach Gemini. Please try again.';
     } finally {
         controls.forEach((control) => {
