@@ -103,12 +103,13 @@ button {
 
 .ai-actions {
     display: flex;
+    flex-wrap: wrap;
     gap: 8px;
     margin-top: 10px;
 }
 
 .ai-button {
-    flex: 1;
+    flex: 1 1 calc(50% - 8px);
     min-height: 42px;
     padding: 8px 12px;
     border-radius: 8px;

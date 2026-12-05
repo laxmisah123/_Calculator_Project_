@@ -4,6 +4,8 @@ const aiForm = document.getElementById('aiForm');
 const aiQuestion = document.getElementById('aiQuestion');
 const aiResponse = document.getElementById('aiResponse');
 const explainButton = document.getElementById('explainButton');
+const hintButton = document.getElementById('hintButton');
+const practiceButton = document.getElementById('practiceButton');
 
 let expression = '';
 let lastExpression = '';
@@ -94,4 +96,23 @@ explainButton.addEventListener('click', () => {
 
     const result = lastResult ? ` The result is ${lastResult}.` : '';
     askGemini(`Explain this calculation step by step in simple terms: ${currentExpression}.${result}`);
+});
+
+hintButton.addEventListener('click', () => {
+    const currentExpression = lastExpression || expression;
+    if (!currentExpression) {
+        aiResponse.textContent = 'Enter a calculation first to get a hint.';
+        return;
+    }
+
+    askGemini(`Give me one short, helpful hint for solving ${currentExpression}. Do not give the final answer.`);
+});
+
+practiceButton.addEventListener('click', () => {
+    const currentExpression = lastExpression || expression;
+    const topic = currentExpression
+        ? `similar to this calculation: ${currentExpression}`
+        : 'using basic arithmetic (addition, subtraction, multiplication, or division)';
+
+    askGemini(`Create one clear math practice problem ${topic}. Do not include the solution or answer. Invite me to solve it.`);
 });

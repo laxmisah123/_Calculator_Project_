@@ -1,6 +1,6 @@
 # Calculator with Gemini Math Tutor
 
-A browser calculator with an optional Gemini-powered math tutor. The tutor can answer math questions and explain the calculator's current or most recent calculation.
+A browser calculator with an optional Gemini-powered math tutor. Ask math questions, explain the current or most recent calculation, get a hint without the answer, or generate a similar practice problem.
 
 ## Run locally
 
