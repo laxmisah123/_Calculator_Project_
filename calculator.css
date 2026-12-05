@@ -105,6 +105,20 @@ button {
     color: #ffb1a8;
 }
 
+.api-retry {
+    margin: -8px 0 12px;
+    padding: 0;
+    background: transparent;
+    color: #c6cbd2;
+    font-size: 12px;
+    text-decoration: underline;
+}
+
+.api-retry:disabled {
+    cursor: wait;
+    opacity: 0.6;
+}
+
 #aiQuestion {
     width: 100%;
     padding: 12px;

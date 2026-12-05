@@ -4,6 +4,7 @@ const aiForm = document.getElementById('aiForm');
 const aiQuestion = document.getElementById('aiQuestion');
 const aiResponse = document.getElementById('aiResponse');
 const aiStatus = document.getElementById('aiStatus');
+const retryApiButton = document.getElementById('retryApiButton');
 const explainButton = document.getElementById('explainButton');
 const hintButton = document.getElementById('hintButton');
 const practiceButton = document.getElementById('practiceButton');
@@ -21,10 +22,19 @@ let selectedImage = null;
 let previewUrl = '';
 
 async function checkGeminiStatus() {
+    retryApiButton.disabled = true;
     try {
+        if (window.location.protocol === 'file:') {
+            aiStatus.dataset.state = 'error';
+            aiStatus.textContent = 'Open a terminal in this project, run npm start, then open http://127.0.0.1:3000. Do not open calculator.html directly.';
+            return;
+        }
+
         const response = await fetch('/api/status');
-        if (!response.ok) {
-            throw new Error('Gemini status is unavailable.');
+        if (!response.ok || !response.headers.get('content-type')?.includes('application/json')) {
+            aiStatus.dataset.state = 'error';
+            aiStatus.textContent = 'This preview server does not provide the Gemini API. Run npm start and open http://127.0.0.1:3000.';
+            return;
         }
 
         const status = await response.json();
@@ -34,11 +44,14 @@ async function checkGeminiStatus() {
             : 'Gemini is not configured. Add your API key to the local .env file and restart the server.';
     } catch {
         aiStatus.dataset.state = 'error';
-        aiStatus.textContent = 'Cannot reach the calculator server. Start it with npm start and open its local URL.';
+        aiStatus.textContent = 'Cannot reach the Gemini backend. In this project folder, run npm start, then open http://127.0.0.1:3000.';
+    } finally {
+        retryApiButton.disabled = false;
     }
 }
 
 checkGeminiStatus();
+retryApiButton.addEventListener('click', checkGeminiStatus);
 
 calculatorButtons.forEach((button) => {
     button.addEventListener('click', () => {
@@ -144,6 +157,9 @@ async function askGemini(question, imageFile = null) {
             headers: { 'Content-Type': 'application/json' },
             body: JSON.stringify({ question, image }),
         });
+        if (!response.headers.get('content-type')?.includes('application/json')) {
+            throw new Error('This page is not connected to the Gemini backend. Run npm start and open http://127.0.0.1:3000.');
+        }
         const data = await response.json();
 
         if (!response.ok) {
