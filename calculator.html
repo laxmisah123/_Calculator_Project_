@@ -45,9 +45,17 @@
         <section class="ai-helper" aria-labelledby="ai-title">
             <h1 id="ai-title">Gemini Math Tutor</h1>
             <p>Ask a math question or get a step-by-step explanation of your calculation.</p>
+            <p class="api-status" id="aiStatus" role="status" aria-live="polite">Checking Gemini setup...</p>
             <form id="aiForm">
                 <label class="sr-only" for="aiQuestion">Your math question</label>
                 <input id="aiQuestion" type="text" maxlength="1000" placeholder="e.g. What is a percentage?">
+                <label class="photo-label" for="problemImage">Or upload a math problem photo</label>
+                <input id="problemImage" type="file" accept="image/png,image/jpeg,image/webp">
+                <p class="photo-note">PNG, JPEG, or WebP; up to 4 MB. Photos are sent to Gemini for analysis.</p>
+                <div class="photo-preview" id="photoPreview" hidden>
+                    <img id="photoThumbnail" alt="Selected math problem preview">
+                    <button class="ai-button secondary" id="removePhotoButton" type="button">Remove photo</button>
+                </div>
                 <div class="ai-actions">
                     <button class="ai-button" type="submit">Ask Gemini</button>
                     <button class="ai-button secondary" id="explainButton" type="button">Explain calculation</button>
@@ -55,6 +63,10 @@
                 <div class="ai-actions">
                     <button class="ai-button secondary" id="hintButton" type="button">Give me a hint</button>
                     <button class="ai-button secondary" id="practiceButton" type="button">Practice problem</button>
+                </div>
+                <div class="ai-actions">
+                    <button class="ai-button secondary" id="checkButton" type="button">Check my answer</button>
+                    <button class="ai-button secondary" id="realWorldButton" type="button">Real-world example</button>
                 </div>
             </form>
             <div id="aiResponse" role="status" aria-live="polite"></div>

@@ -91,6 +91,20 @@ button {
     font-size: 14px;
 }
 
+.ai-helper .api-status {
+    margin: -6px 0 14px;
+    color: #ffd28b;
+    font-size: 12px;
+}
+
+.api-status[data-state="ready"] {
+    color: #9be4b0;
+}
+
+.api-status[data-state="error"] {
+    color: #ffb1a8;
+}
+
 #aiQuestion {
     width: 100%;
     padding: 12px;
@@ -99,6 +113,54 @@ button {
     background: #161a20;
     color: #fff;
     font-size: 14px;
+}
+
+.photo-label {
+    display: block;
+    margin-top: 14px;
+    color: #e4e8ee;
+    font-size: 14px;
+}
+
+#problemImage {
+    display: block;
+    width: 100%;
+    margin-top: 8px;
+    color: #c6cbd2;
+    font-size: 12px;
+}
+
+#problemImage::file-selector-button {
+    margin-right: 10px;
+    padding: 8px 12px;
+    border: 0;
+    border-radius: 7px;
+    background: #343c48;
+    color: #fff;
+    cursor: pointer;
+}
+
+.photo-note {
+    margin: 6px 0 0 !important;
+    font-size: 12px !important;
+}
+
+.photo-preview {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-top: 12px;
+}
+
+.photo-preview[hidden] {
+    display: none;
+}
+
+#photoThumbnail {
+    width: 88px;
+    height: 72px;
+    border-radius: 8px;
+    object-fit: cover;
 }
 
 .ai-actions {
