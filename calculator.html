@@ -4,46 +4,58 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <link rel="stylesheet" href="calculator.css">
-    <title>CALCULATOR</title>
-  <body>
- 
-</body>
+    <title>Calculator with Gemini Math Tutor</title>
 </head>
 <body>
+    <main class="app">
+        <section class="calculator" aria-label="Calculator">
+            <input type="text" placeholder="0" id="inputBox" aria-label="Calculator display">
+            <div>
+                <button class="Operator1">AC</button>
+                <button class="Operator1">DEL</button>
+                <button class="Operator">%</button>
+                <button class="Operator">/</button>
+            </div>
+            <div>
+                <button>7</button>
+                <button>8</button>
+                <button>9</button>
+                <button class="Operator">*</button>
+            </div>
+            <div>
+                <button>4</button>
+                <button>5</button>
+                <button>6</button>
+                <button class="Operator">-</button>
+            </div>
+            <div>
+                <button>1</button>
+                <button>2</button>
+                <button>3</button>
+                <button class="Operator">+</button>
+            </div>
+            <div>
+                <button>00</button>
+                <button>0</button>
+                <button>.</button>
+                <button class="equalBtn">=</button>
+            </div>
+        </section>
 
-    <div class="calculator">
-        <input type="text" placeholder="0" id="inputBox">
-        <div>
-            <button class="Operator1">AC</button>
-             <button class="Operator1">DEL</button>
-              <button class="Operator">%</button>
-               <button class="Operator">/</button>
-        </div>
-         <div>
-            <button>7</button>
-             <button>8</button>
-              <button>9</button>
-               <button class="Operator">*</button>
-        </div>
-          <div>
-            <button>4</button>
-             <button>5</button>
-              <button>6</button>
-               <button class="Operator">-</button>
-        </div>
-          <div>
-            <button>1</button>
-             <button>2</button>
-              <button>3</button>
-               <button class="Operator">+</button>
-        </div>
-          <div>
-            <button>00</button>
-             <button>0</button>
-              <button>.</button>
-               <button class="equalBtn">=</button>
-        </div>
-    </div>
+        <section class="ai-helper" aria-labelledby="ai-title">
+            <h1 id="ai-title">Gemini Math Tutor</h1>
+            <p>Ask a math question or get a step-by-step explanation of your calculation.</p>
+            <form id="aiForm">
+                <label class="sr-only" for="aiQuestion">Your math question</label>
+                <input id="aiQuestion" type="text" maxlength="1000" placeholder="e.g. What is a percentage?">
+                <div class="ai-actions">
+                    <button class="ai-button" type="submit">Ask Gemini</button>
+                    <button class="ai-button secondary" id="explainButton" type="button">Explain calculation</button>
+                </div>
+            </form>
+            <div id="aiResponse" role="status" aria-live="polite"></div>
+        </section>
+    </main>
     <script src="calculator.js"></script>
 </body>
 </html>
